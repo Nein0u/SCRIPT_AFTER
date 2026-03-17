@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Storyboard IA Studio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Storyboard IA Studio</h1>
+      <p>Crea storyboards a partir de un guion o desde una idea básica.</p>
+    </header>
+
+    <section class="panel">
+      <h2>Entrada creativa</h2>
+      <label for="mode">Modo de creación</label>
+      <select id="mode">
+        <option value="script">Ya tengo un script</option>
+        <option value="idea">Solo tengo una idea básica</option>
+      </select>
+
+      <label for="prompt">Script o idea</label>
+      <textarea id="prompt" rows="6" placeholder="Escribe aquí tu script o idea..."></textarea>
+
+      <div class="grid-two">
+        <div>
+          <label for="numImages">Número de imágenes (mínimo 6)</label>
+          <input id="numImages" type="number" min="6" value="6" />
+        </div>
+        <div>
+          <label for="pauseMode">Modo de generación</label>
+          <select id="pauseMode">
+            <option value="step">Pausar entre imágenes</option>
+            <option value="batch">Generar en lote (sin pausa)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="generateScriptBtn">Generar script creativo</button>
+        <button id="startBtn" class="primary">Iniciar storyboard</button>
+        <button id="continueBtn" disabled>Continuar</button>
+        <button id="stopBtn" class="danger" disabled>Detener</button>
+      </div>
+
+      <label for="generatedScript">Script final</label>
+      <textarea id="generatedScript" rows="7" readonly placeholder="Aquí aparecerá el script final"></textarea>
+
+      <div id="status" class="status">Esperando acción...</div>
+      <progress id="progress" value="0" max="100"></progress>
+    </section>
+
+    <section>
+      <h2>Storyboard generado</h2>
+      <div id="storyboard" class="storyboard"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
